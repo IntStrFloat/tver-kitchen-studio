@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { MapPin, ArrowUpRight } from "lucide-react";
-import { cities } from "@/lib/data";
+import { cities, COMMERCIAL_TERMS } from "@/lib/data";
 import { SITE_CONFIG } from "@/lib/seo";
 
 const GeoLinks = () => {
@@ -28,10 +28,8 @@ const GeoLinks = () => {
             Доставка кухонь по Тверской области
           </h2>
           <p className="text-lg text-muted-foreground">
-            Адрес производства и шоурума: {SITE_CONFIG.address.locality},{" "}
-            {SITE_CONFIG.address.street}. Доставляем
-            и устанавливаем кухни по всей области: от Торжка и Конаково до
-            Ржева, Бежецка и Нелидово.
+            Выберите город, чтобы узнать тариф и подготовиться к замеру.
+            {" "}{COMMERCIAL_TERMS.deliveryTimeLabel}.
           </p>
         </motion.div>
 
@@ -47,7 +45,6 @@ const GeoLinks = () => {
               <Link
                 href={`/kuhni/${city.slug}`}
                 className="premium-card p-5 block group h-full transition-all hover:-translate-y-1"
-                aria-label={city.slug === "tveri" ? "Замер и доставка кухни в Твери" : `Кухни на заказ ${city.nameIn}`}
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -64,11 +61,8 @@ const GeoLinks = () => {
                 <h3 className="font-bold text-lg leading-tight mb-1">
                   {city.slug === "tveri" ? "Замер и доставка в Твери" : `Кухни ${city.nameIn}`}
                 </h3>
-                <p className="text-xs text-muted-foreground mb-2">
-                  {city.deliveryTime}
-                </p>
                 <p className="text-sm text-primary font-medium">
-                  Доставка: {city.deliveryCost}
+                  Доставка {city.deliveryCost.toLocaleLowerCase("ru-RU")}
                 </p>
               </Link>
             </motion.div>
@@ -76,8 +70,8 @@ const GeoLinks = () => {
         </div>
 
         <p className="text-center text-sm text-muted-foreground mt-10 max-w-2xl mx-auto">
-          Не нашли свой город? Мы работаем по всей Тверской области и соседним
-          районам. Уточните условия доставки по телефону{" "}
+          <Link href="/dostavka" className="text-primary underline underline-offset-4">Сравните тарифы и условия монтажа</Link>.
+          Если вашего города нет в списке, уточните стоимость по телефону{" "}
           <a
             href={`tel:${SITE_CONFIG.phoneClean}`}
             className="text-primary font-medium hover:underline"

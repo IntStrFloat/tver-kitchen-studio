@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Providers from "@/components/Providers";
+import JsonLd from "@/components/seo/JsonLd";
+import { kitchenStyles } from "@/lib/data";
+import { YM_COUNTER_IDS } from "@/lib/analytics";
 import AnalyticsListener from "@/components/AnalyticsListener";
 import Script from "next/script";
 import {
@@ -28,7 +31,10 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "99aXy2XdjB2Jw09DwzV43zwq7ZxIyvvJJw4Fz1zR2NA",
+    google: [
+      "99aXy2XdjB2Jw09DwzV43zwq7ZxIyvvJJw4Fz1zR2NA",
+      "5q4idJBilfGkRFio9xSB6-jT2wsFgVt4EUuNSoLk8Bg",
+    ],
     yandex: "e37b9b2b71291f43",
   },
   alternates: {
@@ -50,12 +56,8 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_CONFIG.defaultTitle,
-    description: SITE_CONFIG.defaultDescription,
-    images: [SITE_CONFIG.defaultOgImage],
-  },
+  // Next.js наследует заголовок, описание и изображение из Open Graph текущей страницы.
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
@@ -74,51 +76,34 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // JSON-LD структурированные данные
-  const organizationSchema = generateOrganizationSchema();
-  const webSiteSchema = generateWebSiteSchema();
-  const siteNavigationSchema = generateSiteNavigationSchema();
-  const localBusinessSchema = generateLocalBusinessSchema();
-  const serviceSchema = generateServiceSchema();
-
   return (
     <html lang="ru">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(webSiteSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(siteNavigationSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(serviceSchema),
-          }}
-        />
+        <JsonLd data={generateOrganizationSchema()} />
+        <JsonLd data={generateWebSiteSchema()} />
+        <JsonLd data={generateSiteNavigationSchema()} />
+        <JsonLd data={generateLocalBusinessSchema()} />
+        <JsonLd data={generateServiceSchema(kitchenStyles)} />
         <link rel="describedby" href="/llms.txt" type="text/plain" />
         <link rel="preload" href="/fonts/inter-cyrillic-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://mc.yandex.ru" />
         <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+        <script id="analytics-queues" dangerouslySetInnerHTML={{ __html: `
+          window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+          window.ym.l = Date.now();
+          ${JSON.stringify(YM_COUNTER_IDS)}.forEach(function(id) {
+            window.ym(id, "init", {
+              ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer",
+              referrer: document.referrer, url: location.href,
+              accurateTrackBounce: true, trackLinks: true
+            });
+          });
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", "G-Z45D1032QK");
+        ` }} />
 
       </head>
       <body className="font-sans antialiased">
@@ -126,46 +111,9 @@ export default function RootLayout({
         <AnalyticsListener />
         <Providers>{children}</Providers>
 
-        {/* Яндекс.Метрика */}
-        <Script id="yandex-metrika" strategy="afterInteractive">
-          {`
-            (function(m,e,t,r,i,k,a){
-              m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-              m[i].l=1*new Date();
-              for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-              k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-            })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=106971287", "ym");
-            ym(106971287, "init", {
-              ssr: true,
-              webvisor: true,
-              clickmap: true,
-              ecommerce: "dataLayer",
-              referrer: document.referrer,
-              url: location.href,
-              accurateTrackBounce: true,
-              trackLinks: true
-            });
-            // Второй счётчик Метрики — параллельный учёт. tag.js загружен
-            // выше один раз, нужен только повторный init для нового id.
-            ym(110021238, "init", {
-              ssr: true,
-              webvisor: true,
-              clickmap: true,
-              ecommerce: "dataLayer",
-              referrer: document.referrer,
-              url: location.href,
-              accurateTrackBounce: true,
-              trackLinks: true
-            });
-          `}
-        </Script>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-Z45D1032QK"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-Z45D1032QK');`}
-        </Script>
+        {/* Библиотеки загружаются асинхронно, очереди уже готовы к первому эффекту. */}
+        <Script src="https://mc.yandex.ru/metrika/tag.js?id=106971287" strategy="afterInteractive" />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-Z45D1032QK" strategy="afterInteractive" />
         <noscript>
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -112,13 +112,22 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* При фокусе и переходе по якорю учитываем закреплённые панели. */
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     /* Гасим горизонтальный скролл на мобильных: блоки ниже первого экрана
        стоят в initial-состоянии framer-motion (x: ±20–30px) до попадания во
        вьюпорт и временно «торчат» вправо. Реального контента за правым краем
        нет — используем clip (не ломает position: fixed, в отличие от части
        кейсов hidden, и не создаёт лишний scroll-контейнер). */
     overflow-x: clip;
+  }
+
+  :is(button, input, textarea, select, summary, a) {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html { scroll-padding-bottom: 0; }
   }
 
   body {

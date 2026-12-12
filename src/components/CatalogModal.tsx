@@ -9,17 +9,10 @@ import { getPhoneError, sendLead } from "@/lib/sendLead";
 import { GOALS, trackGoal } from "@/lib/analytics";
 import { useLeadDialog } from "@/hooks/use-lead-dialog";
 
-interface Kitchen {
-  id: number;
-  name: string;
-  price: string;
-  image: string;
-  description: string;
-  materials: string[];
-}
+import type { KitchenStyle } from "@/lib/data";
 
 interface CatalogModalProps {
-  kitchen: Kitchen | null;
+  kitchen: KitchenStyle | null;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -110,10 +103,10 @@ const CatalogModal = ({ kitchen, isOpen, onClose }: CatalogModalProps) => {
               <div className="aspect-square md:aspect-auto">
                 <Image
                   src={kitchen.image}
-                  alt={`Кухня «${kitchen.name}» на заказ в Твери — Kuhnitver`}
+                  alt={kitchen.imageAlt}
                   className="w-full h-full object-cover"
-                  width={600}
-                  height={600}
+                  width={kitchen.imageDimensions?.width ?? 800}
+                  height={kitchen.imageDimensions?.height ?? 800}
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
@@ -128,7 +121,7 @@ const CatalogModal = ({ kitchen, isOpen, onClose }: CatalogModalProps) => {
                       </span>
                     )}
                     <h3 id="catalog-dialog-title" className="text-2xl md:text-3xl font-bold mb-3">
-                      Кухня «{kitchen.name}»
+                      {kitchen.heading ?? `Кухня в стиле «${kitchen.name}»`}
                     </h3>
                     <p className="text-muted-foreground mb-6">
                       {kitchen.description}

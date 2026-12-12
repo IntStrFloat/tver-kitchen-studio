@@ -59,6 +59,7 @@ test("runtime validation rejects unknown fields, invalid types and unknown optio
 test("WebMCP uses the published street type and omits an unconfirmed postcode", async () => {
   const info = await harness().tools[0].execute({});
   const address = info.address as Record<string, unknown>;
+  assert.equal(info.business_card_url, "https://yandex.ru/maps/org/129971217174/");
   assert.equal(address.locality, "Тверь");
   assert.match(String(address.street), /^проспект Николая Корыткова, 3к1$/);
   assert.equal(Object.hasOwn(address, "postalCode"), false);

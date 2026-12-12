@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     siteName: "Kuhnitver",
     locale: "ru_RU",
     type: "website",
+    images: [SITE_CONFIG.defaultOgImage],
   },
 };
 
@@ -51,7 +52,7 @@ export default function PrivacyPage() {
         />
 
         <article className="max-w-3xl mx-auto pb-16 prose-like text-foreground/80 leading-relaxed space-y-5 text-[15px] md:text-base">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl min-[380px]:text-3xl md:text-4xl font-bold text-foreground mb-2">
             Политика конфиденциальности
           </h1>
           <p className="text-sm text-muted-foreground">

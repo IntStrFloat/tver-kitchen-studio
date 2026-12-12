@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 // @ts-expect-error Node's type-stripping runtime requires the explicit extension.
-import { GOALS, trackGoal, trackBlogEvent, getAcquisitionSource, YM_COUNTER_IDS } from "./analytics.ts";
+import { GOALS, trackGoal, trackNavigation, trackBlogEvent, getAcquisitionSource, YM_COUNTER_IDS } from "./analytics.ts";
 
 test("GA4 still receives conversions when Metrika is blocked", () => {
   const calls: unknown[][] = [];
@@ -60,5 +60,18 @@ test("conversion events strip contact details and raw URL parameters", () => {
   try {
     trackGoal(GOALS.quizLead, { phone: "+79150000000", email: "private@example.com", utm_campaign: "private", form_type: "quiz" });
     assert.deepEqual(payload, { form_type: "quiz", acquisition_source: "unknown" });
+  } finally { Reflect.deleteProperty(globalThis, "window"); }
+});
+
+test("client navigation records one hit per counter, without anchors, queries or external URLs", () => {
+  const hits: unknown[][] = [];
+  Object.defineProperty(globalThis, "window", { configurable: true, value: {
+    ym: (...args: unknown[]) => hits.push(args),
+  } });
+  try {
+    trackNavigation("/price#smeta", "/price");
+    trackNavigation("//other.example", "/price");
+    trackNavigation("/?phone=private#quiz", "/price?utm_source=private");
+    assert.deepEqual(hits, YM_COUNTER_IDS.map(id => [id, "hit", "/", { referer: "/price" }]));
   } finally { Reflect.deleteProperty(globalThis, "window"); }
 });

@@ -47,7 +47,7 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden lg:flex items-center gap-8"
+              className="hidden min-[1160px]:flex items-center gap-5 xl:gap-8"
               aria-label="Основная навигация"
             >
               {navItems.map((item) => (
@@ -62,7 +62,7 @@ const Header = () => {
             </nav>
 
             {/* Desktop Actions */}
-            <div className="hidden lg:flex items-center gap-4">
+            <div className="hidden min-[1160px]:flex items-center gap-4">
               <a
                 href={`tel:${SITE_CONFIG.phoneClean}`}
                 className="flex items-center gap-2 text-sm font-medium"
@@ -77,7 +77,7 @@ const Header = () => {
             </div>
 
             {/* Mobile Actions: click-to-call + menu */}
-            <div className="flex items-center gap-1 lg:hidden">
+            <div className="flex items-center gap-1 min-[1160px]:hidden">
               <a
                 href={`tel:${SITE_CONFIG.phoneClean}`}
                 className="flex items-center justify-center w-10 h-10 rounded-full text-primary"
@@ -108,10 +108,10 @@ const Header = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-card border-t"
+              className="min-[1160px]:hidden bg-card border-t"
             >
               <nav
-                className="container-custom py-4 space-y-4"
+                className="container-custom py-4 space-y-2 max-h-[calc(100dvh-10rem)] overflow-y-auto"
                 aria-label="Мобильная навигация"
               >
                 {navItems.map((item) => (

@@ -13,21 +13,20 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG, generateWebPageSchema } from "@/lib/seo";
 import { COMMERCIAL_TERMS } from "@/lib/data";
 
+const title = "Производство кухонь в Твери и этапы заказа | Kuhnitver";
+const description = "Как согласовать замер, смету и эскиз кухни, когда начинается изготовление и куда обратиться по гарантии. Адрес шоурума и контакты в Твери.";
+
 export const metadata: Metadata = {
-  title:
-    "О компании Kuhnitver — кухни по индивидуальным размерам в Твери | Kuhnitver",
-  description:
-    "Kuhnitver — изготовление кухонь на заказ в Твери. Как согласуются замер, комплектация, смета, проект и сроки. Доставка, монтаж и гарантийные обращения. Адрес и контакты.",
+  title,
+  description,
   keywords:
     "Kuhnitver, производитель кухонь Тверь, о компании, кухни по размерам, условия заказа кухни",
   alternates: {
     canonical: `${SITE_CONFIG.url}/about`,
   },
   openGraph: {
-    title:
-      "О компании Kuhnitver — кухни по индивидуальным размерам в Твери | Kuhnitver",
-    description:
-      "Кухни на заказ в Твери: согласование проекта, комплектации, сметы и сроков. Условия замера, доставки, монтажа и обращения по гарантии.",
+    title,
+    description,
     url: `${SITE_CONFIG.url}/about`,
     siteName: "Kuhnitver",
     locale: "ru_RU",
@@ -63,7 +62,7 @@ const advantages = [
   },
   {
     title: "Гарантийные условия",
-    description: COMMERCIAL_TERMS.warrantyText,
+    description: `На мебель и выполненные работы действует гарантия ${COMMERCIAL_TERMS.warrantyYears} год по договору. Сохраните номер договора для обращения.`,
     Icon: ShieldCheck,
   },
   {
@@ -74,7 +73,7 @@ const advantages = [
   },
   {
     title: "Согласованный график",
-    description: COMMERCIAL_TERMS.productionText,
+    description: "До подписания договора обсудим срок изготовления и готовность помещения. Для доставки и установки согласуем отдельные даты.",
     Icon: Timer,
   },
 ];
@@ -104,29 +103,15 @@ const processSteps = [
 ];
 
 export default function AboutPage() {
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "Как заказать кухню в Kuhnitver",
-    description: "Пошаговый процесс заказа кухни от замера до установки",
-    step: processSteps.map((s) => ({
-      "@type": "HowToStep",
-      position: s.step,
-      name: s.title,
-      text: s.description,
-    })),
-  };
-
   return (
     <div className="min-h-screen pt-24">
       <JsonLd
         data={generateWebPageSchema(
-          "О компании Kuhnitver — производство кухонь в Твери",
-          "Изготовление кухонь по размерам в Твери: проект, смета, сроки и условия заказа",
+          title,
+          description,
           `${SITE_CONFIG.url}/about`,
         )}
       />
-      <JsonLd data={howToSchema} />
 
       <div className="container-custom">
         <Breadcrumbs
@@ -166,7 +151,7 @@ export default function AboutPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-12">
             Как мы работаем
           </h2>
-          <div className="grid md:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 gap-6">
             {processSteps.map((step) => (
               <div key={step.step} className="text-center">
                 <div className="w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl font-bold mx-auto mb-4">

@@ -47,7 +47,7 @@ const Portfolio = () => {
             >
               <Link
                 href={`/catalog/${project.styleSlug}`}
-                aria-label={`Кухни в стиле ${project.style} — подробнее`}
+                aria-label={`${project.style} — подробнее`}
                 className="block h-full"
               >
                 <div
@@ -59,7 +59,7 @@ const Portfolio = () => {
                 >
                   <Image
                     src={project.image}
-                    alt={`Дизайн-референс кухни в стиле ${project.style}`}
+                    alt={project.caption}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"

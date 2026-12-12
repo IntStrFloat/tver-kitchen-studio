@@ -28,7 +28,7 @@ export default function BlogLeadForm({ slug, title, placement, cta }: { slug: st
     setPhoneError(error);
     if (error) return;
     setStatus("sending");
-    trackBlogEvent("blog_cta_click", { article_slug: slug, article_title: title, cta_placement: placement, cta_context: cta.context });
+    trackBlogEvent("blog_form_submit", { article_slug: slug, article_title: title, cta_placement: placement, cta_context: cta.context });
     try {
       await sendLead({
         name, phone, source: `Блог: ${slug}`,

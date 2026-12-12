@@ -5,14 +5,19 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/seo";
-import { cities, kitchenStyles, projects, COMMERCIAL_TERMS } from "@/lib/data";
+import { cities, kitchenStyles, COMMERCIAL_TERMS, type City } from "@/lib/data";
 
 interface Props {
   params: Promise<{ city: string }>;
 }
 
 const tverTitle = "Замер, доставка и установка кухни в Твери";
-const tverDescription = "Замер кухни в Твери, подготовка помещения, доставка и установка гарнитура. Согласуйте выезд, комплектацию и состав работ с Kuhnitver.";
+
+function serviceDescription(city: City) {
+  return city.slug === "tveri"
+    ? `Замер кухни в Твери. ${city.description}`
+    : `Доставка кухни из Твери в ${city.name} — ${city.deliveryCost}. ${city.description}`;
+}
 
 export async function generateStaticParams() {
   return cities.map((city) => ({ city: city.slug }));
@@ -24,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
   const isTver = city.slug === "tveri";
   const title = isTver ? tverTitle : `Кухни на заказ ${city.nameIn} от производителя`;
-  const description = isTver ? tverDescription : `Кухни на заказ ${city.nameIn} от Kuhnitver. Замер, комплектация и смета по вашим размерам. Условия доставки из Твери и установки гарнитура.`;
+  const description = serviceDescription(city);
 
   return {
     title: `${title} | Kuhnitver`,
@@ -70,16 +75,10 @@ export default async function CityPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: isTver ? tverTitle : `Кухни на заказ ${city.nameIn} — производство, доставка и установка`,
-    description: isTver ? tverDescription : `Производство кухонь на заказ с доставкой и установкой ${city.nameIn}. Индивидуальная комплектация и согласованная смета.`,
+    description: serviceDescription(city),
     serviceType: isTver ? "Замер, доставка и установка кухни" : "Производство кухонь на заказ",
     url: `${SITE_CONFIG.url}/kuhni/${city.slug}`,
-    provider: {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_CONFIG.url}/#localbusiness`,
-      name: SITE_CONFIG.name,
-      telephone: SITE_CONFIG.phone,
-      url: SITE_CONFIG.url,
-    },
+    provider: { "@id": `${SITE_CONFIG.url}/#localbusiness` },
     areaServed: {
       "@type": "City",
       name: city.name,
@@ -106,94 +105,70 @@ export default async function CityPage({ params }: Props) {
             {isTver ? tverTitle : <>Кухни на заказ {city.nameIn}<span className="text-primary"> от производителя</span></>}
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {isTver
-              ? "Согласуйте выезд на замер, подготовьте помещение и уточните состав доставки и монтажа. Время встречи и работы фиксируем до заказа."
-              : `Производим кухни в Твери и доставляем ${city.nameIn}. Комплектацию и смету согласуем до заказа.`}
+            {!isTver && `Изготавливаем кухни в Твери и доставляем в ${city.name}. `}
+            {city.description}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
-          <div className="premium-card p-6 text-center">
-            <div className="text-xl font-bold text-primary mb-2">
-              от {COMMERCIAL_TERMS.minProductionWorkingDays} рабочих дней
-            </div>
-            <div className="text-muted-foreground">срок изготовления</div>
-          </div>
-          <div className="premium-card p-6 text-center">
-            <div className="text-xl font-bold text-primary mb-2">
-              {city.deliveryTime}
-            </div>
-            <div className="text-muted-foreground">дата после готовности кухни</div>
-          </div>
+        <div className="grid md:grid-cols-3 gap-4 mb-10">
           <div className="premium-card p-6 text-center">
             <div className="text-xl font-bold text-primary mb-2">
               {city.deliveryCost}
             </div>
             <div className="text-muted-foreground">стоимость доставки</div>
           </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto mb-16">
-          <div className="premium-card p-8">
-            <h2 className="text-2xl font-bold mb-4">
-              {isTver ? "Условия замера, доставки и монтажа" : `Кухни на заказ с доставкой ${city.nameIn}`}
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-6">
-              {city.description}
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {[
-                COMMERCIAL_TERMS.measurementText,
-                "Эскиз проекта после заключения договора",
-                COMMERCIAL_TERMS.productionText,
-                "Материалы и фурнитура по согласованной комплектации",
-                COMMERCIAL_TERMS.installationText,
-                COMMERCIAL_TERMS.warrantyText,
-                "Планировка с учётом размеров и коммуникаций",
-              ].map((feature, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <svg
-                    className="w-5 h-5 text-primary flex-shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
-                  <span className="text-sm">{feature}</span>
-                </div>
-              ))}
+          <div className="premium-card p-6 text-center">
+            <div className="text-xl font-bold text-primary mb-2">
+              от {COMMERCIAL_TERMS.minProductionWorkingDays} рабочих дней
             </div>
+            <div className="text-muted-foreground">на изготовление после подписания договора и утверждения проекта</div>
+          </div>
+          <div className="premium-card p-6 text-center">
+            <div className="text-xl font-bold text-primary mb-2">
+              {city.deliveryTime}
+            </div>
+            <div className="text-muted-foreground">доставку и монтаж планируем отдельно</div>
           </div>
         </div>
 
-        {isTver && (
-          <section className="max-w-4xl mx-auto mb-16 bg-secondary/30 rounded-3xl p-6 md:p-8">
-            <h2 className="text-2xl font-bold mb-4">Как подготовиться к замеру и установке</h2>
-            <ol className="list-decimal pl-5 space-y-4 text-muted-foreground">
-              <li>Сообщите адрес, желаемую планировку и примерные размеры. До выезда уточним время встречи и стоимость замера.</li>
-              <li>Подготовьте список техники с точными моделями и монтажными схемами. Отметьте розетки, трубы, вентиляцию и оборудование, которое должно остаться доступным.</li>
-              <li>Обсудите состояние стен, пола и коммуникаций. Изменения после замера нужно согласовать до запуска мебели в производство.</li>
-              <li>До доставки уточните этаж, лифт, габариты проходов и возможность подъезда. Подъём, подключения техники и дополнительные работы указываются в смете отдельно.</li>
-            </ol>
-            <p className="text-muted-foreground mt-6">Перед визитом в студию по адресу {SITE_CONFIG.address.locality}, {SITE_CONFIG.address.street} согласуйте встречу и наличие нужных образцов.</p>
-            <div className="flex flex-wrap gap-5 mt-5">
-              <Link href="/contacts" className="text-primary hover:underline">Адрес и контакты студии</Link>
-              <Link href="/dostavka" className="text-primary hover:underline">Состав доставки и установки</Link>
-              <Link href="/catalog" className="text-primary hover:underline">Выбрать планировку кухни</Link>
-            </div>
-          </section>
-        )}
+        <section className="max-w-4xl mx-auto mb-10 bg-secondary/30 rounded-3xl p-6 md:p-8">
+          <h2 className="text-2xl font-bold mb-4">{city.preparationTitle}</h2>
+          <ol className="list-decimal pl-5 space-y-4 text-muted-foreground">
+            {city.preparation.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+          {isTver && (
+            <p className="text-muted-foreground mt-6">
+              Перед визитом в <Link href="/contacts" className="text-primary hover:underline">студию</Link> по адресу {SITE_CONFIG.address.locality}, {SITE_CONFIG.address.street} согласуйте встречу и наличие нужных образцов.
+            </p>
+          )}
+          <div className="flex flex-wrap gap-x-5 gap-y-3 mt-5">
+            <Link href="/blog/zamer-kuhni-v-tveri-chto-podgotovit" className="text-primary hover:underline">Чек-лист для замера</Link>
+            <Link href="/price" className="text-primary hover:underline">Что входит в смету</Link>
+            <Link href="/dostavka" className="text-primary hover:underline">Условия доставки и монтажа</Link>
+          </div>
+        </section>
+
+        <section className="max-w-4xl mx-auto mb-12">
+          <h2 className="text-2xl font-bold mb-5">Условия заказа {city.nameIn}</h2>
+          <dl className="space-y-5">
+            {[
+              ["Замер", COMMERCIAL_TERMS.measurementText],
+              ["Установка", COMMERCIAL_TERMS.installationText],
+              ["Гарантия", COMMERCIAL_TERMS.warrantyText],
+            ].map(([label, text]) => (
+              <div key={label} className="grid sm:grid-cols-[8rem_1fr] gap-1 sm:gap-4">
+                <dt className="font-semibold">{label}</dt>
+                <dd className="text-muted-foreground">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <div className="mb-16">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
-            Варианты кухонь на заказ
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-3">
+            Идеи для оформления кухни
           </h2>
+          <p className="text-muted-foreground text-center mb-6">Иллюстрации помогут выбрать стиль. Материалы и наполнение подберём по плану помещения.</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {kitchenStyles.slice(0, 6).map((style) => (
               <Link
@@ -204,7 +179,7 @@ export default async function CityPage({ params }: Props) {
                 <div className="aspect-square overflow-hidden">
                   <Image
                     src={style.image}
-                    alt={`Кухня ${style.name} с доставкой ${city.nameIn}`}
+                    alt={`Пример оформления кухни «${style.name}»`}
                     width={400}
                     height={400}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -214,12 +189,13 @@ export default async function CityPage({ params }: Props) {
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold">{style.name}</h3>
-                  {style.price && (
-                    <p className="text-sm text-primary">{style.price}</p>
-                  )}
                 </div>
               </Link>
             ))}
+          </div>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 mt-6">
+            <Link href="/catalog" className="text-primary hover:underline">Все стили и планировки</Link>
+            <Link href="/portfolio" className="text-primary hover:underline">Фото и примеры комплектаций</Link>
           </div>
         </div>
 
@@ -241,54 +217,12 @@ export default async function CityPage({ params }: Props) {
           </div>
         )}
 
-        <div className="mb-16">
-          <h2 className="text-2xl font-bold text-center mb-8">
-            Стилевые решения
-          </h2>
-          <p className="text-muted-foreground text-center mb-6">Дизайн-референсы для обсуждения стиля. Условия и сроки конкретного заказа согласуем отдельно.</p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {projects.slice(0, 3).map((project) => (
-              <Link
-                key={project.id}
-                href={`/catalog/${project.styleSlug}`}
-                className="premium-card overflow-hidden block group"
-              >
-                <div className="aspect-square overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={`Кухня в стиле ${project.style} — пример дизайна от Kuhnitver`}
-                    width={400}
-                    height={400}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                    sizes="(max-width: 768px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="p-3">
-                  <p className="text-sm font-medium">{project.style}</p>
-                  <p className="text-xs text-muted-foreground line-clamp-2">
-                    {project.caption}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-6">
-            <Link
-              href="/portfolio"
-              className="text-primary font-medium hover:underline"
-            >
-              Смотреть все стилевые решения →
-            </Link>
-          </div>
-        </div>
-
-        <div className="text-center py-12 bg-primary/5 rounded-3xl mb-16">
+        <div className="text-center px-4 py-12 bg-primary/5 rounded-3xl mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
-            Закажите кухню {city.nameIn}
+            {isTver ? "Согласуйте замер в Твери" : `Закажите кухню ${city.nameIn}`}
           </h2>
           <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Замер, расчёт стоимости с учётом доставки
+            Заполните короткую анкету для расчёта или позвоните, чтобы договориться о выезде.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

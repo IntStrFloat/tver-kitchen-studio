@@ -21,16 +21,18 @@ const steps = [
       { id: "straight", label: "Прямая", icon: "—" },
       { id: "u-shape", label: "П-образная", icon: "⊓" },
       { id: "island", label: "С островом", icon: "▫" },
+      { id: "unsure", label: "Нужна помощь с выбором", icon: "?" },
     ],
   },
   {
     id: 2,
     question: "Какая примерная длина кухни?",
     options: [
-      { id: "small", label: "До 2.5 метров", icon: "📏" },
-      { id: "medium", label: "2.5 - 4 метра", icon: "📐" },
-      { id: "large", label: "4 - 6 метров", icon: "📊" },
-      { id: "xlarge", label: "Более 6 метров", icon: "📈" },
+      { id: "small", label: "До 2,5 м", icon: "📏" },
+      { id: "medium", label: "2,5–4 м", icon: "📐" },
+      { id: "large", label: "4–6 м", icon: "📊" },
+      { id: "xlarge", label: "Более 6 м", icon: "📈" },
+      { id: "measure", label: "Размеры пока неизвестны", icon: "?" },
     ],
   },
   {
@@ -38,9 +40,10 @@ const steps = [
     question: "Какой бюджет планируете?",
     options: [
       { id: "economy", label: "До 150 000 ₽", icon: "💰" },
-      { id: "standard", label: "150 000 - 300 000 ₽", icon: "💎" },
-      { id: "premium", label: "300 000 - 500 000 ₽", icon: "👑" },
+      { id: "standard", label: "150 000–300 000 ₽", icon: "💎" },
+      { id: "premium", label: "300 000–500 000 ₽", icon: "👑" },
       { id: "luxury", label: "Более 500 000 ₽", icon: "🏆" },
+      { id: "undecided", label: "Пока сравниваю варианты", icon: "≈" },
     ],
   },
 ];
@@ -53,6 +56,7 @@ const Quiz = () => {
   const [phoneError, setPhoneError] = useState<string>();
 
   const handleSelect = (stepId: number, optionId: string) => {
+    if (!Object.keys(answers).length) trackGoal(GOALS.quizStart);
     setAnswers({ ...answers, [stepId]: optionId });
     if (currentStep < steps.length) {
       setCurrentStep(currentStep + 1);
@@ -91,30 +95,30 @@ const Quiz = () => {
   };
 
   return (
-    <section id="quiz" className="section-padding">
+    <section id="quiz" className="py-10 md:py-20 scroll-mt-16">
       <div className="container-custom">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="max-w-3xl mx-auto"
         >
           {/* Header */}
-          <div className="text-center mb-8">
+          <div className="text-center mb-4 md:mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-accent-foreground mb-4">
               <Gift className="w-4 h-4" />
               <span className="text-sm font-medium">Заявка на расчёт кухни</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ответьте на 4 вопроса
+              Ответьте на 3 вопроса
             </h2>
             <p className="text-muted-foreground">
-              Укажите пожелания. Менеджер уточнит комплектацию и подготовит предварительный расчёт.
+              Выберите планировку, длину и бюджет. На последнем шаге оставьте телефон для расчёта.
             </p>
           </div>
 
           {/* Progress */}
-          <div role="group" className="flex items-center justify-center gap-2 mb-8" aria-label={`Шаг ${currentStep + 1} из 4`}>
+          <div role="group" className="flex items-center justify-center gap-2 mb-4 md:mb-8" aria-label={`Шаг ${currentStep + 1} из 4`}>
             {[...steps, { id: 4 }].map((step, index) => (
               <div
                 key={step.id}
@@ -130,8 +134,8 @@ const Quiz = () => {
           </div>
 
           {/* Quiz Card */}
-          <div className="premium-card p-6 md:p-10">
-            <AnimatePresence mode="wait">
+          <div className="premium-card p-4 md:p-10">
+            <AnimatePresence mode="wait" initial={false}>
               {status === "success" ? (
                 <motion.div
                   key="success"
@@ -188,23 +192,23 @@ const Quiz = () => {
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <h3 aria-live="polite" className="text-xl md:text-2xl font-semibold mb-6 text-center">
+                    <h3 aria-live="polite" className="text-xl md:text-2xl font-semibold mb-4 text-center">
                       {steps[currentStep].question}
                     </h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid sm:grid-cols-2 gap-2 sm:gap-4">
                       {steps[currentStep].options.map((option) => (
                         <button
                           type="button"
                           aria-pressed={answers[steps[currentStep].id] === option.id}
                           key={option.id}
                           onClick={() => handleSelect(steps[currentStep].id, option.id)}
-                          className={`p-5 rounded-2xl border-2 transition-all duration-200 text-left hover:border-primary hover:bg-accent ${
+                          className={`flex items-center justify-center gap-2 min-h-12 px-2 py-2 sm:p-4 rounded-xl border-2 transition-colors duration-200 hover:border-primary hover:bg-accent sm:last:col-span-2 ${
                             answers[steps[currentStep].id] === option.id
                               ? "border-primary bg-accent"
                               : "border-border"
                           }`}
                         >
-                          <span className="text-2xl mb-2 block">{option.icon}</span>
+                          <span aria-hidden="true" className="hidden sm:block text-xl">{option.icon}</span>
                           <span className="font-medium">{option.label}</span>
                         </button>
                       ))}
@@ -234,7 +238,7 @@ const Quiz = () => {
                       <Gift className="w-8 h-8 text-primary" />
                     </div>
                     <h3 className="text-xl md:text-2xl font-semibold mb-2">
-                      Отлично! Почти готово
+                      Куда перезвонить для расчёта?
                     </h3>
                     <p className="text-muted-foreground mb-6">
                       Проверьте пожелания и оставьте телефон. Менеджер подготовит расчёт после уточнения комплектации.

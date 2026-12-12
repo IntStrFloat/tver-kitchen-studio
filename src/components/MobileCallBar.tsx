@@ -31,7 +31,7 @@ const MobileCallBar = () => {
           onClick={() => setIsCallbackOpen(true)}
           className="flex items-center justify-center gap-2 h-12 rounded-xl border-2 border-border bg-background font-semibold text-sm"
         >
-          <MessageSquareText className="w-4 h-4 text-primary" aria-hidden="true" />
+          <MessageSquareText className="hidden min-[350px]:block w-4 h-4 text-primary" aria-hidden="true" />
           Заказать звонок
         </button>
       </div>

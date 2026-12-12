@@ -35,8 +35,7 @@ const Catalog = () => {
             Варианты кухонь на заказ
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Выберите стиль, который вам нравится, и мы адаптируем его под ваши
-            размеры и пожелания
+            Сравните планировки и стили. В карточках прямой и П-образной кухни можно проверить размеры для своей комнаты.
           </p>
         </motion.div>
 
@@ -54,16 +53,16 @@ const Catalog = () => {
             >
               <Link
                 href={`/catalog/${kitchen.slug}`}
-                aria-label={`Кухни в стиле «${kitchen.name}» — подробнее`}
+                aria-label={`${kitchen.heading ?? `Кухни в стиле ${kitchen.name}`} — подробнее`}
                 className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <div className="aspect-square overflow-hidden">
                   <Image
                     src={kitchen.image}
-                    alt={`Дизайн-референс кухни в стиле ${kitchen.name}`}
+                    alt={kitchen.imageAlt}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    width={600}
-                    height={600}
+                    width={kitchen.imageDimensions?.width ?? 600}
+                    height={kitchen.imageDimensions?.height ?? 600}
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
@@ -117,7 +116,7 @@ const Catalog = () => {
         <div className="text-center mt-10">
           <Button asChild size="lg" variant="outline">
             <Link href="/catalog">
-              Смотреть весь каталог кухонь
+              Весь каталог кухонь
               <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
             </Link>
           </Button>

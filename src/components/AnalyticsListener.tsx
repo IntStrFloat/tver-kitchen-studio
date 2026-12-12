@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
-import { GOALS, trackGoal, trackWebVital } from "@/lib/analytics";
+import { GOALS, trackGoal, trackWebVital, trackNavigation } from "@/lib/analytics";
 
 /**
  * Глобальный делегированный слушатель: ловит клики по любым ссылкам tel:
@@ -11,12 +12,22 @@ import { GOALS, trackGoal, trackWebVital } from "@/lib/analytics";
  */
 const AnalyticsListener = () => {
   useReportWebVitals(trackWebVital);
+  const pathname = usePathname();
+  const previous = useRef(pathname);
+  useEffect(() => {
+    // Первую страницу отправляет init. Изменения якоря и query не считаем переходом.
+    if (pathname !== previous.current) {
+      trackNavigation(pathname, previous.current);
+      previous.current = pathname;
+    }
+  }, [pathname]);
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
-      const link = target?.closest?.('a[href^="tel:"]');
-      if (link) {
-        trackGoal(GOALS.call);
+      const link = target?.closest?.("a");
+      if (link?.protocol === "tel:") trackGoal(GOALS.call);
+      if (window.location.pathname === "/price" && link?.getAttribute("href") === "/#quiz") {
+        trackGoal(GOALS.priceQuoteClick);
       }
     };
 

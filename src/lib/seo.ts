@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   defaultTitle: "Кухни на заказ в Твери от производителя | Kuhnitver",
   titleTemplate: "%s | Kuhnitver",
   defaultDescription:
-    "Кухни на заказ в Твери от производителя Kuhnitver. Проектируем по вашим размерам, подбираем материалы, изготавливаем, доставляем и устанавливаем.",
+    "Кухни на заказ в Твери по вашим размерам. Сравните планировки и комплектации, выберите фасады и фурнитуру. Доставка по Твери и установка включены в стоимость.",
   defaultOgImage: "https://kuhnitver.ru/og-image-20261107.jpg",
   locale: "ru_RU",
   language: "ru",
@@ -25,13 +25,13 @@ export const SITE_CONFIG = {
     country: "RU",
   },
   // Телефоны подтверждены владельцем 30.10.2026.
-  // Корпус 1 уточнён владельцем при выборе здания в Яндекс Картах 07.11.2026.
-  contactsVerifiedAt: "2026-11-07",
+  // Корпус подтверждён владельцем 07.11.2026. Контакты и часы сверены с новой карточкой 12.12.2026.
+  contactsVerifiedAt: "2026-12-12",
   businessCard: {
     name: "Мебельщик",
-    url: "https://yandex.ru/maps/org/192529825516/",
+    url: "https://yandex.ru/maps/org/129971217174/",
     // Принадлежность подтверждена владельцем и доступом к существующей карточке.
-    // Карточка содержит прежний адрес до завершения обработки переезда Яндексом.
+    // Адрес, телефон и сайт в новой карточке сверены 12.12.2026.
   },
   openingHours: {
     label: "Пн–Сб: 10:00–19:00",
@@ -54,7 +54,7 @@ const businessProfiles = [SITE_CONFIG.businessCard.url, SITE_CONFIG.social.vk] a
 
 // Связь подтверждается ответом владельца и взаимными опубликованными ссылками.
 // Это связь сайта с карточкой студии, а не заявление о юридическом наименовании.
-export const BUSINESS_IDENTITY_TEXT = `${SITE_CONFIG.name} — сайт студии кухонь в Твери. «${SITE_CONFIG.businessCard.name}» — название карточки этой же студии в Яндекс Картах. В карточке указаны наш сайт ${new URL(SITE_CONFIG.url).hostname} и основной телефон ${SITE_CONFIG.phone}. Там может оставаться адрес до переезда; для визита используйте ${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.street} и предварительно свяжитесь с нами.`;
+export const BUSINESS_IDENTITY_TEXT = `${SITE_CONFIG.name} — сайт студии кухонь в Твери. «${SITE_CONFIG.businessCard.name}» — название карточки этой же студии в Яндекс Картах. Адрес шоурума — ${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.street}. Перед визитом позвоните по номеру ${SITE_CONFIG.phone}.`;
 
 export function formatTitleWithBrand(title: string): string {
   const titleWithoutBrand = title
@@ -72,7 +72,7 @@ export const SEO_TEMPLATES = {
       SITE_CONFIG.defaultDescription,
   },
   catalog: {
-    title: "Каталог кухонь — стили, фото, цены",
+    title: "Каталог кухонь на заказ в Твери",
     description:
       "Каталог направлений дизайна кухонь в Твери: лофт, минимализм, скандинавский стиль, премиум. Иллюстрации стилей, материалы и индивидуальный расчёт под ваши размеры.",
   },
@@ -138,7 +138,9 @@ export function generateOrganizationSchema() {
     "@id": `${SITE_CONFIG.url}/#organization`,
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
+    alternateName: SITE_CONFIG.businessCard.name,
     sameAs: businessProfiles,
+    location: { "@id": `${SITE_CONFIG.url}/#localbusiness` },
     logo: `${SITE_CONFIG.url}/android-chrome-512x512.png`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -292,7 +294,7 @@ export function generateCollectionPageSchema(
   };
 }
 
-export function generateServiceSchema() {
+export function generateServiceSchema(styles: { name: string; heading?: string; slug: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -300,11 +302,7 @@ export function generateServiceSchema() {
     name: "Производство кухонь на заказ",
     description:
       "Изготовление кухонной мебели на заказ по индивидуальным размерам. Замер, эскиз проекта, доставка и установка.",
-    provider: {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_CONFIG.url}/#localbusiness`,
-      name: SITE_CONFIG.name,
-    },
+    provider: { "@id": `${SITE_CONFIG.url}/#localbusiness` },
     areaServed: {
       "@type": "State",
       name: "Тверская область",
@@ -313,15 +311,13 @@ export function generateServiceSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Каталог кухонь",
-      itemListElement: [
-        { "@type": "OfferCatalog", name: "Кухни в стиле лофт" },
-        { "@type": "OfferCatalog", name: "Скандинавские кухни" },
-        { "@type": "OfferCatalog", name: "Кухни в стиле минимализм" },
-        { "@type": "OfferCatalog", name: "Премиум кухни" },
-        { "@type": "OfferCatalog", name: "Офисная мебель" },
-        { "@type": "OfferCatalog", name: "Торговое оборудование" },
-        { "@type": "OfferCatalog", name: "Мебель для гостиниц" },
-      ],
+      url: `${SITE_CONFIG.url}/catalog`,
+      itemListElement: styles.map((style, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: style.heading ?? `Кухни в стиле ${style.name}`,
+        url: `${SITE_CONFIG.url}/catalog/${style.slug}`,
+      })),
     },
   };
 }

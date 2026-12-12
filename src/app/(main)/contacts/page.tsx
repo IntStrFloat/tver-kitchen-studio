@@ -12,21 +12,20 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG, BUSINESS_IDENTITY_TEXT, generateWebPageSchema } from "@/lib/seo";
 import { cities, COMMERCIAL_TERMS } from "@/lib/data";
 
+const title = "Контакты и адрес шоурума в Твери | Kuhnitver";
+const description = `${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.street}. ${SITE_CONFIG.openingHours.label}. Перед визитом позвоните по номеру ${SITE_CONFIG.phone}, чтобы уточнить наличие образцов.`;
+
 export const metadata: Metadata = {
-  title:
-    "Контакты Kuhnitver — адрес шоурума, телефон, режим работы в Твери | Kuhnitver",
-  description:
-    `${SITE_CONFIG.name}: ${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.street}. Основной телефон ${SITE_CONFIG.phone}. Max ${SITE_CONFIG.maxPhone}. ${SITE_CONFIG.openingHours.label}. Условия замера и визита согласуем заранее.`,
+  title,
+  description,
   keywords:
     "контакты Kuhnitver, адрес кухни Тверь, шоурум кухонь Тверь, телефон кухни Тверь, кухни Тверь Max",
   alternates: {
     canonical: `${SITE_CONFIG.url}/contacts`,
   },
   openGraph: {
-    title:
-      "Контакты Kuhnitver — адрес шоурума, телефон, режим работы в Твери | Kuhnitver",
-    description:
-      `${SITE_CONFIG.name}: ${SITE_CONFIG.address.locality}, ${SITE_CONFIG.address.street}. Основной телефон ${SITE_CONFIG.phone}, Max ${SITE_CONFIG.maxPhone}.`,
+    title,
+    description,
     url: `${SITE_CONFIG.url}/contacts`,
     siteName: "Kuhnitver",
     locale: "ru_RU",
@@ -48,17 +47,15 @@ const mapSrc =
   encodeURIComponent(addressQuery) +
   "&z=16";
 
-const routeUrl =
-  "https://yandex.ru/maps/?mode=search&text=" +
-  encodeURIComponent(addressQuery);
+const routeUrl = SITE_CONFIG.businessCard.url;
 
 export default function ContactsPage() {
   return (
     <div className="min-h-screen pt-24">
       <JsonLd
         data={generateWebPageSchema(
-          "Контакты Kuhnitver",
-          "Адрес шоурума, телефон, email и режим работы Kuhnitver в Твери",
+          title,
+          description,
           `${SITE_CONFIG.url}/contacts`,
         )}
       />
@@ -207,7 +204,7 @@ export default function ContactsPage() {
                 <span className="font-medium">Построить маршрут</span>
               </div>
               <span className="text-xs text-muted-foreground">
-                Яндекс.Карты →
+                Яндекс Карты →
               </span>
             </a>
 
@@ -260,7 +257,7 @@ export default function ContactsPage() {
           </h2>
           <p className="text-muted-foreground text-center mb-8 max-w-2xl mx-auto">
             Производим, доставляем и устанавливаем кухни по всей Тверской
-            области. Кликните на город — узнаете условия и сроки доставки.
+            области. Выберите город, чтобы узнать условия доставки и подготовиться к замеру.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {cities.map((city) => (
@@ -277,21 +274,19 @@ export default function ContactsPage() {
 
         <section className="prose-like max-w-3xl mx-auto pb-16 text-foreground/80 leading-relaxed space-y-4 text-[15px] md:text-base">
           <h2 className="text-2xl font-bold text-foreground">
-            Как нас найти в Твери
+            Что взять на встречу в шоуруме
           </h2>
           <p>
-            Адрес Kuhnitver: {SITE_CONFIG.address.locality}, {SITE_CONFIG.address.street}. На месте можно
-            посмотреть и потрогать образцы фасадов, столешниц, фурнитуры
-            Blum и Hettich, обсудить с дизайнером планировку и стиль, получить
-            предварительный расчёт по своим размерам. Перед визитом удобно
-            позвонить —{" "}
+            В шоуруме можно сравнить образцы фасадов, столешниц и фурнитуры.
+            Для предварительного расчёта возьмите план помещения и список техники.
+            Позвоните по номеру{" "}
             <a
               href={`tel:${SITE_CONFIG.phoneClean}`}
               className="text-primary hover:underline"
             >
               {SITE_CONFIG.phone}
             </a>{" "}
-            — мы подготовим образцы под интересующий вас стиль.
+            и уточните, какие образцы есть в наличии.
           </p>
           <p>
             {COMMERCIAL_TERMS.measurementText} Связаться можно по основному телефону или через{" "}

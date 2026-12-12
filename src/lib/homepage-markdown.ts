@@ -15,7 +15,8 @@ export const homepageMarkdown = [
   ...kitchenStyles.map((style) => `- [${style.name}](${url}/catalog/${style.slug})`),
   "",
   `- [Весь каталог](${url}/catalog)`,
-  `- [Фото и идеи кухонь](${url}/portfolio)`,
+  `- [Схемы трёх планировок](${url}/portfolio#planirovki)`,
+  `- [Сравнение комплектаций и состав сметы](${url}/price#sravnenie)`,
   "",
   "## Из чего мы делаем кухни",
   "",
@@ -39,5 +40,6 @@ export const homepageMarkdown = [
   `- ${openingHours.label}. ${openingHours.closedLabel}.`,
   "",
   `[Контакты Kuhnitver](${url}/contacts)`,
+  `[Шоурум «${SITE_CONFIG.businessCard.name}» в Яндекс Картах](${SITE_CONFIG.businessCard.url})`,
   "",
 ].join("\n");

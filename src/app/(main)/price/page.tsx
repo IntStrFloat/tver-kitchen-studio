@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import KitchenPlanningExamples from "@/components/KitchenPlanningExamples";
+import { kitchenPlanningExamples } from "@/lib/kitchen-planning-examples";
 import { SITE_CONFIG, generateWebPageSchema } from "@/lib/seo";
-import { COMMERCIAL_TERMS, priceData } from "@/lib/data";
+import { COMMERCIAL_TERMS } from "@/lib/data";
 
-const description = "Как рассчитывается цена кухни на заказ в Твери. Примеры комплектаций, материалы, фурнитура и состав сметы. Предварительный расчёт в Kuhnitver.";
+const title = "Цены на кухни на заказ в Твери — состав сметы | Kuhnitver";
+const description = "Сравните комплектации прямой, угловой и П-образной кухни. Узнайте, что входит в смету, сколько стоит замер в Твери и как запросить расчёт.";
 
 export const metadata: Metadata = {
-  title: "Цены на кухни на заказ в Твери — состав сметы | Kuhnitver",
+  title,
   description,
   alternates: { canonical: `${SITE_CONFIG.url}/price` },
   openGraph: {
-    title: "Цены на кухни на заказ в Твери — состав сметы | Kuhnitver",
+    title,
     description,
     url: `${SITE_CONFIG.url}/price`,
     siteName: SITE_CONFIG.name,
@@ -28,8 +29,15 @@ const estimateItems = [
   { item: "Корпус и фасады", details: "Материал, покрытие, толщина, цвет и обработка торцов каждого элемента." },
   { item: "Столешница и стеновая панель", details: "Материал, глубина, кромки, стыки, вырезы под мойку и технику." },
   { item: "Фурнитура и наполнение", details: "Конкретные модели петель, направляющих, подъёмников и систем хранения." },
-  { item: "Техника, мойка и смеситель", details: "Кто приобретает оборудование, его размеры и требования к установке. Эти позиции перечисляют отдельно от мебели." },
-  { item: "Доставка и монтаж", details: "Адрес доставки, подъём, сборка, подключения и дополнительные работы с указанием стоимости и ответственности." },
+  { item: "Техника, мойка и смеситель", details: "Бытовую технику не предоставляем. Для проекта нужны модели приборов и монтажные схемы. Уточните размеры мойки, место для смесителя и стоимость вырезов." },
+  { item: "Доставка и монтаж", details: "Адрес доставки, этаж, наличие лифта, перечень включённых работ и стоимость дополнительных услуг." },
+];
+
+const orderTerms = [
+  { name: "Замер", details: COMMERCIAL_TERMS.measurementText },
+  { name: "Изготовление", details: COMMERCIAL_TERMS.productionText },
+  { name: "Доставка", details: COMMERCIAL_TERMS.deliveryText },
+  { name: "Монтаж", details: COMMERCIAL_TERMS.installationText },
 ];
 
 export default function PricePage() {
@@ -38,68 +46,86 @@ export default function PricePage() {
       <JsonLd data={generateWebPageSchema("Цены на кухни на заказ в Твери", description, `${SITE_CONFIG.url}/price`)} />
       <div className="container-custom">
         <Breadcrumbs items={[{ name: "Цены", url: `${SITE_CONFIG.url}/price` }]} className="mb-8" />
-        <div className="text-center mb-12">
+        <header className="text-center mb-12">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Цены на кухни на заказ в Твери</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{COMMERCIAL_TERMS.pricingText}</p>
-          <p className="text-sm text-muted-foreground mt-4">Коммерческие условия в редакции от <time dateTime={COMMERCIAL_TERMS.updatedAt}>{new Date(COMMERCIAL_TERMS.updatedAt).toLocaleDateString("ru-RU", { timeZone: "UTC" })}</time>.</p>
-        </div>
-
-        <div className="space-y-8 mb-16">
-          {priceData.map((category) => (
-            <section key={category.category} className="premium-card overflow-hidden">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <caption className="bg-primary/5 px-6 py-4 text-left text-xl font-semibold">{category.category}</caption>
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th scope="col" className="px-6 py-3 font-medium">Комплектация или услуга</th>
-                      <th scope="col" className="px-6 py-3 font-medium">Условия расчёта</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {category.items.map((item) => (
-                      <tr key={item.name}>
-                        <th scope="row" className="px-6 py-4 font-medium">{item.name}</th>
-                        <td className="px-6 py-4 text-primary font-semibold">{item.price} {item.unit}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <KitchenPlanningExamples />
-
-        <section className="bg-secondary/30 rounded-3xl p-6 md:p-12 mb-16">
-          <h2 className="text-2xl font-bold mb-4">Что указывать в полной смете</h2>
-          <p className="text-muted-foreground mb-6">Сравнивайте предложения на одинаковых размерах и одинаковой комплектации. Для каждой позиции важно видеть количество, материал, работы и итоговую сумму.</p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left">
-              <caption className="sr-only">Состав индивидуального расчёта кухни</caption>
-              <thead><tr className="border-b border-border"><th scope="col" className="py-3 pr-6">Раздел сметы</th><th scope="col" className="py-3">Что согласовать</th></tr></thead>
-              <tbody className="divide-y divide-border">
-                {estimateItems.map((row) => <tr key={row.item}><th scope="row" className="py-4 pr-6 font-medium align-top">{row.item}</th><td className="py-4 text-muted-foreground">{row.details}</td></tr>)}
-              </tbody>
-            </table>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Стоимость кухни рассчитываем индивидуально. Для предварительной сметы подготовьте
+            размеры стен, список техники и пожелания по материалам.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mt-6">
+            <Link href="/#quiz" className="px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90">
+              Запросить расчёт кухни
+            </Link>
+            <a href="#usloviya" className="py-2 text-primary underline underline-offset-4 hover:no-underline">
+              Стоимость замера и условия заказа
+            </a>
           </div>
-          <p className="text-muted-foreground mt-6">Замер: {COMMERCIAL_TERMS.measurementText}</p>
-          <p className="text-muted-foreground mt-3">Доставка: {COMMERCIAL_TERMS.deliveryText}</p>
-          <p className="text-muted-foreground mt-3">Монтаж: {COMMERCIAL_TERMS.installationText}</p>
-          <p className="text-muted-foreground mt-3">Позиции, которые не входят в расчёт, и дополнительные работы перечисляют в смете отдельно. Состав и стоимость проверяйте до оформления заказа.</p>
+        </header>
+
+        <section id="sravnenie" className="mb-16 scroll-mt-28">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">Что меняет стоимость кухни</h2>
+          <p className="text-muted-foreground max-w-3xl mb-6">
+            В этих трёх примерах размеры и комплектации условные. Чтобы увидеть разницу в цене,
+            попросите рассчитать два варианта одной кухни, меняя только один элемент.
+          </p>
+          <div className="grid lg:grid-cols-3 gap-5">
+            {kitchenPlanningExamples.map((example) => (
+              <article key={example.id} id={example.id} className="premium-card p-5 md:p-6 flex flex-col scroll-mt-28 target:ring-2 target:ring-primary">
+                <h3 className="text-xl font-bold mb-3">{example.title}</h3>
+                <p className="text-muted-foreground mb-4">{example.estimateScope}</p>
+                <p className="border-t border-border pt-4 mb-5">{example.compare}</p>
+                <Link href={`/portfolio#${example.id}`} className="mt-auto text-primary underline underline-offset-4 hover:no-underline">
+                  Схема и материалы<span className="sr-only"> — {example.title}</span>
+                </Link>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6">
+            Обсудить варианты комплектации можно по телефону{" "}
+            <a href={`tel:${SITE_CONFIG.phoneClean}`} className="whitespace-nowrap font-semibold text-primary hover:underline">
+              {SITE_CONFIG.phone}
+            </a>
+          </p>
+        </section>
+
+        <section id="smeta" className="bg-secondary/30 rounded-3xl p-5 md:p-10 mb-16 scroll-mt-28">
+          <h2 className="text-2xl font-bold mb-3">Как проверить смету на кухню</h2>
+          <p className="text-muted-foreground mb-4">Сверьте количество, материал и цену каждой позиции. Дополнительные работы попросите указать отдельными строками.</p>
+          <dl className="divide-y divide-border">
+            {estimateItems.map((row) => (
+              <div key={row.item} className="grid md:grid-cols-3 gap-1 md:gap-6 py-4">
+                <dt className="font-semibold">{row.item}</dt>
+                <dd className="md:col-span-2 text-muted-foreground">{row.details}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="usloviya" className="mb-16 scroll-mt-28">
+          <h2 className="text-2xl font-bold mb-3">Замер, изготовление и установка</h2>
+          <p className="text-sm text-muted-foreground mb-6">Условия заказа от <time dateTime={COMMERCIAL_TERMS.updatedAt}>{new Date(COMMERCIAL_TERMS.updatedAt).toLocaleDateString("ru-RU", { timeZone: "UTC" })}</time>.</p>
+          <dl className="grid md:grid-cols-2 gap-6 mb-6">
+            {orderTerms.map((term) => (
+              <div key={term.name}>
+                <dt className="font-semibold mb-2">{term.name}</dt>
+                <dd className="text-muted-foreground">{term.details}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/dostavka" className="text-primary underline underline-offset-4 hover:no-underline">
+            Тарифы доставки по Тверской области
+          </Link>
         </section>
 
         <section className="mb-16 max-w-3xl">
           <h2 className="text-2xl font-bold mb-4">Погонный метр и стоимость всей кухни</h2>
-          <p className="text-muted-foreground mb-4">Погонный метр описывает длину ряда мебели. Для цены за метр нужна определённая базовая комплектация: высота и глубина шкафов, фасады, столешница и фурнитура. Угловые модули, ящики и встроенная техника меняют состав расчёта.</p>
-          <p className="text-muted-foreground mb-4">На сайте кухни рассчитываются индивидуально. Итоговую сумму получают по спецификации конкретного проекта; умножение условной цены за метр на длину стены не заменяет эту смету.</p>
+          <p className="text-muted-foreground mb-4">Если продлить верхние шкафы до потолка, длина кухни в погонных метрах останется прежней. А площадь фасадов и расход материала увеличатся. Поэтому при сравнении цены за метр уточняйте высоту и глубину шкафов, наполнение и материал столешницы.</p>
           <Link href="/blog/skolko-stoit-kuhnya-na-zakaz-2026" className="text-primary hover:underline">Подробнее о том, как сравнить расчёты кухонь</Link>
         </section>
 
         <div className="text-center py-12 px-6 bg-primary/5 rounded-3xl mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">Получите предварительный расчёт</h2>
-          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Укажите планировку и пожелания. Дизайнер свяжется с вами, чтобы уточнить размеры и комплектацию для расчёта.</p>
+          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">Укажите планировку, примерную длину кухни и бюджет. Менеджер свяжется с вами, чтобы уточнить размеры и комплектацию.</p>
           <Link href="/#quiz" className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity">Получить предварительный расчёт</Link>
         </div>
       </div>

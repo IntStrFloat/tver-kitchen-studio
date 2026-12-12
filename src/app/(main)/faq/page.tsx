@@ -9,19 +9,20 @@ import {
 import { extendedFaqData } from "@/lib/data";
 import FaqAccordion from "./FaqAccordion";
 
+const title = "Вопросы о заказе кухни в Твери | Kuhnitver";
+const description = "Когда начинается изготовление, как оплачивается замер и что входит в монтаж? Ответы о расчёте стоимости кухни, выборе материалов и гарантии.";
+
 export const metadata: Metadata = {
-  title: "Вопросы и ответы о кухнях на заказ в Твери — FAQ | Kuhnitver",
-  description:
-    "Ответы на частые вопросы о заказе кухонь в Твери от производителя Kuhnitver. Сколько стоит кухня? Какие сроки изготовления? Какие материалы используете? Есть ли гарантия? Как проходит замер и установка? Подробные ответы на все вопросы о кухнях на заказ.",
+  title,
+  description,
   keywords:
     "кухни вопросы ответы, FAQ кухни Тверь, сколько стоит кухня на заказ, сроки изготовления кухни, материалы кухни, гарантия на кухню, замер кухни Тверь",
   alternates: {
     canonical: `${SITE_CONFIG.url}/faq`,
   },
   openGraph: {
-    title: "Вопросы и ответы о кухнях на заказ в Твери — FAQ | Kuhnitver",
-    description:
-      "Ответы на частые вопросы о заказе кухонь в Твери от производителя Kuhnitver. Сколько стоит кухня? Сроки изготовления? Материалы? Гарантия? Замер и установка? Подробные ответы на все вопросы о кухнях на заказ.",
+    title,
+    description,
     url: `${SITE_CONFIG.url}/faq`,
     siteName: "Kuhnitver",
     locale: "ru_RU",
@@ -42,8 +43,8 @@ export default function FaqPage() {
     <div className="min-h-screen pt-24">
       <JsonLd
         data={generateWebPageSchema(
-          "Вопросы и ответы о кухнях на заказ",
-          "Ответы на частые вопросы о заказе кухонь в Твери",
+          title,
+          description,
           `${SITE_CONFIG.url}/faq`,
         )}
       />

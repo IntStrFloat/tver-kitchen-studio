@@ -9,7 +9,7 @@ import { projects } from "@/lib/data";
 import { getPublishedPortfolioCases } from "@/lib/portfolio";
 import { kitchenPlanningExamples } from "@/lib/kitchen-planning-examples";
 
-const description = "Фото кухни из карточки «Мебельщик», проектные примеры и дизайн-референсы. Планировки, материалы и варианты комплектации кухни на заказ в Твери.";
+const description = "Фото кухни из карточки «Мебельщик» и три схемы с размерами. Сравните прямую, угловую и П-образную кухни, выберите материалы и варианты хранения.";
 
 export const metadata: Metadata = {
   title: "Фото и примеры кухонь на заказ в Твери | Kuhnitver",
@@ -65,10 +65,13 @@ export default function PortfolioPage() {
             Фото и примеры кухонь
           </h1>
           <p className="text-lg text-muted-foreground">
-            На странице — фото кухни из опубликованной карточки «Мебельщик»
-            и дизайн-референсы популярных стилей, а также проектные примеры с условными размерами. Планировку и комплектацию
-            нового заказа обсуждаем индивидуально.
+            Посмотрите фото кухни из карточки «Мебельщик» в Твери. Для выбора своей кухни
+            сравните три схемы с условными размерами и подборку интерьеров в разных стилях.
           </p>
+          <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 mt-4 text-primary">
+            <a href="#planirovki" className="py-2 underline underline-offset-4 hover:no-underline">Сравнить планировки</a>
+            <a href="#design-references-title" className="py-2 underline underline-offset-4 hover:no-underline">Посмотреть стили</a>
+          </div>
         </div>
 
         <section className="mb-16" aria-labelledby="published-kitchen-title">
@@ -78,33 +81,36 @@ export default function PortfolioPage() {
               alt="Кухня с тёмными рамочными фасадами и светлой рабочей поверхностью"
               width={646}
               height={807}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 768px) 100vw, 512px"
               className="w-full h-auto"
             />
             <figcaption className="p-6 md:p-8 self-center">
-              <p className="text-sm text-muted-foreground mb-3">Опубликованное фото</p>
+              <p className="text-sm font-medium text-primary mb-3">Опубликованное фото</p>
               <h2 id="published-kitchen-title" className="text-2xl font-bold mb-4">
-                Фото кухни из опубликованной карточки «Мебельщик»
+                Тёмные фасады и светлая столешница
               </h2>
               <p className="text-muted-foreground mb-4">
-                На фото — тёмные рамочные фасады и светлая рабочая поверхность.
+                Светлая рабочая поверхность подчёркивает рисунок рамочных фасадов.
+                Чтобы оценить контраст в своей кухне, приложите образец фасада к столешнице
+                при дневном свете и при включённой подсветке.
               </p>
               <p className="text-sm text-muted-foreground mb-4">
                 Снимок опубликован в товарной записи с пометкой
                 «Источник: Представитель организации».
               </p>
               <a
-                href="https://yandex.com/maps/org/mebelshchik/192529825516/prices/"
+                href={`${SITE_CONFIG.businessCard.url}prices/`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-4 hover:no-underline"
               >
                 Источник: карточка «Мебельщик» в Яндекс Картах
               </a>
-              <p className="text-sm text-muted-foreground mt-6">
-                Размеры, материалы и стоимость будущей кухни согласуем индивидуально.
-              </p>
+              <Link href="/catalog/pryamye" className="block mt-6 text-primary font-medium hover:underline">
+                Как спланировать кухню вдоль одной стены
+              </Link>
             </figcaption>
           </figure>
         </section>
@@ -126,8 +132,8 @@ export default function PortfolioPage() {
         <KitchenPlanningExamples />
 
         <section className="mb-16" aria-labelledby="design-references-title">
-          <h2 id="design-references-title" className="text-2xl font-bold mb-4">
-            Дизайн-референсы
+          <h2 id="design-references-title" className="text-2xl font-bold mb-4 scroll-mt-28">
+            Идеи оформления кухни
           </h2>
           <p className="text-muted-foreground mb-6 max-w-3xl">
             Изображения ниже показывают идеи оформления в разных стилях.
@@ -135,43 +141,33 @@ export default function PortfolioPage() {
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {projects.map((project, index) => (
-              <figure
+              <Link
                 key={project.id}
-                className={`premium-card overflow-hidden group ${
+                href={`/catalog/${project.styleSlug}`}
+                className={`premium-card group ${
                   index === 0 || index === 5 ? "row-span-2" : ""
                 }`}
               >
-                <Link
-                  href={`/catalog/${project.styleSlug}`}
-                  className="block h-full"
-                >
-                  <div
-                    className={`relative w-full overflow-hidden ${
-                      index === 0 || index === 5
-                        ? "aspect-square md:aspect-auto md:h-full"
-                        : "aspect-square"
-                    }`}
-                  >
-                    <Image
-                      src={project.image}
-                      alt={`Дизайн-референс кухни в стиле ${project.style}`}
-                      fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      loading="lazy"
-                      sizes="(max-width: 768px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-                    <figcaption className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-card text-base font-bold">
-                        {project.style}
-                      </p>
-                      <p className="text-card/80 text-xs mt-1 line-clamp-2">
-                        {project.caption}
-                      </p>
-                    </figcaption>
-                  </div>
-                </Link>
-              </figure>
+                <figure className="relative w-full h-full aspect-square">
+                  <Image
+                    src={project.image}
+                    alt={`Идея оформления кухни — ${project.style}`}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
+                  <figcaption className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
+                    <p className="text-card text-sm sm:text-base font-bold">
+                      {project.style}
+                    </p>
+                    <p className="text-card/90 text-xs mt-1 line-clamp-2">
+                      {project.caption}
+                    </p>
+                  </figcaption>
+                </figure>
+              </Link>
             ))}
           </div>
         </section>

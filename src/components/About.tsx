@@ -19,7 +19,7 @@ const benefits = [
   {
     icon: Ruler,
     title: "Замер по записи",
-    description: COMMERCIAL_TERMS.measurementText,
+    description: "Проверим длину стен, углы, выступы и расположение коммуникаций.",
   },
   {
     icon: Palette,
@@ -29,22 +29,22 @@ const benefits = [
   {
     icon: Truck,
     title: "Доставка и установка",
-    description: COMMERCIAL_TERMS.deliveryText,
+    description: "Уточним условия подъёма, дату сборки и перечень работ по смете.",
   },
   {
     icon: Shield,
     title: "Гарантийные условия",
-    description: COMMERCIAL_TERMS.warrantyText,
+    description: `Гарантия на мебель и выполненные работы — ${COMMERCIAL_TERMS.warrantyYears} год по договору.`,
   },
 ];
 
 const features = [
   "Собственное производство в Твери",
-  "Европейская фурнитура Blum, Hettich",
+  "Фурнитура по спецификации",
   "Подбор материалов по образцам",
   "Индивидуальный дизайн под ваши размеры",
   "Сроки и комплектация в договоре",
-  "3D-проект после заключения договора",
+  "Эскиз на утверждение после договора",
 ];
 
 const About = () => {
@@ -71,7 +71,7 @@ const About = () => {
               согласуем проект, комплектацию и смету.
             </p>
 
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {features.map((feature, index) => (
                 <motion.div
                   key={index}
@@ -105,7 +105,7 @@ const About = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="premium-card p-6 text-center"
+                className="premium-card px-3 py-5 sm:p-6 text-center"
               >
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                   <benefit.icon className="w-7 h-7 text-primary" />
@@ -128,6 +128,7 @@ const About = () => {
           className="mt-12 lg:mt-16 premium-card p-6 md:p-8"
           itemScope
           itemType="https://schema.org/LocalBusiness"
+          itemID={`${SITE_CONFIG.url}/#localbusiness`}
         >
           <meta itemProp="name" content={SITE_CONFIG.name} />
           {/* URL — через <link href>, а не <meta content>: ссылка в content

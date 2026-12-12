@@ -11,9 +11,7 @@ const Showroom = () => {
     encodeURIComponent(addressQuery) +
     "&z=16";
 
-  const routeUrl =
-    "https://yandex.ru/maps/?mode=search&text=" +
-    encodeURIComponent(addressQuery);
+  const routeUrl = SITE_CONFIG.businessCard.url;
 
   return (
     <section
@@ -118,7 +116,7 @@ const Showroom = () => {
                 <span className="font-medium">Построить маршрут</span>
               </div>
               <span className="text-xs text-muted-foreground">
-                Яндекс.Карты
+                Яндекс Карты
               </span>
             </a>
           </motion.div>

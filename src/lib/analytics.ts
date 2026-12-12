@@ -9,6 +9,8 @@ export const YM_COUNTER_IDS = [106971287, 110021238] as const;
 export const GOALS = {
   call: "call", // клик по любой ссылке tel:
   callbackRequest: "callback_request", // отправлена форма «Заказать звонок»
+  quizStart: "quiz_start", // первый ответ в квизе
+  priceQuoteClick: "price_quote_click", // переход из сметы к квизу
   quizLead: "quiz_lead", // отправлен квиз-расчёт стоимости
   catalogLead: "catalog_lead",
   b2bLead: "b2b_lead",
@@ -34,6 +36,7 @@ export type BlogEventName =
   | "blog_scroll_90"
   | "blog_cta_click"
   | "blog_form_start"
+  | "blog_form_submit"
   | "blog_lead"
   | "blog_related_click";
 
@@ -126,6 +129,20 @@ export function trackGoal(
   params?: Record<string, unknown>,
 ): void {
   sendEvent(goal, params);
+}
+
+// Метрика не видит внутренние переходы Next.js как отдельные загрузки.
+// Передаём только пути страниц, без полей формы, параметров URL и якорей.
+export function trackNavigation(pathname: string, previous: string): void {
+  if (typeof window === "undefined" || previous === pathname) return;
+  const path = pathname.split(/[?#]/, 1)[0];
+  const from = previous.split(/[?#]/, 1)[0];
+  const localPath = /^\/(?!\/)[a-z0-9/-]*$/;
+  if (path === from || !localPath.test(path) || !localPath.test(from)) return;
+  for (const id of YM_COUNTER_IDS) {
+    try { window.ym?.(id, "hit", path, { referer: from }); }
+    catch { /* Сбой одного счётчика не должен влиять на второй. */ }
+  }
 }
 
 export function trackWebVital(metric: {

@@ -32,19 +32,20 @@ import B2BCategoryCard, {
 } from "@/components/B2BCategoryCard";
 import B2BRequestModal from "@/components/B2BRequestModal";
 
+const title = "Мебель для бизнеса на заказ в Твери | Kuhnitver";
+const description = "Изготовление мебели для офисов, магазинов, гостиниц и учебных заведений. Обсудим техническое задание, смету, документы, сроки и монтаж.";
+
 export const metadata: Metadata = {
-  title: "Мебель для бизнеса на заказ в Твери — офис, торговля, HoReCa | Kuhnitver",
-  description:
-    "Мебель для бизнеса на заказ в Твери: офисы, торговые помещения, гостиницы и учебные учреждения. Индивидуальная комплектация по ТЗ, согласование сметы, документов, сроков, доставки и монтажа до заказа.",
+  title,
+  description,
   keywords:
     "мебель для бизнеса Тверь, офисная мебель Тверь на заказ, торговое оборудование Тверь, мебель для гостиниц, мебель для школ Тверь, корпоративная мебель, B2B мебель Тверь, мебель для HoReCa",
   alternates: {
     canonical: `${SITE_CONFIG.url}/b2b`,
   },
   openGraph: {
-    title: "Мебель для бизнеса на заказ в Твери — офис, торговля, HoReCa | Kuhnitver",
-    description:
-      "Мебель для бизнеса в Твери по техническому заданию. Обсуждение комплектации, проекта, сметы, графика, документов, доставки и монтажа.",
+    title,
+    description,
     url: `${SITE_CONFIG.url}/b2b`,
     siteName: "Kuhnitver",
     locale: "ru_RU",
@@ -422,8 +423,8 @@ export default function B2BPage() {
     <div className="min-h-screen pt-24">
       <JsonLd
         data={generateWebPageSchema(
-          "Мебель для бизнеса на заказ в Твери",
-          "Производство мебели для бизнеса в Твери: офисная, торговая, гостиничная и учебная мебель. Работа с юрлицами и ИП.",
+          title,
+          description,
           `${SITE_CONFIG.url}/b2b`,
         )}
       />

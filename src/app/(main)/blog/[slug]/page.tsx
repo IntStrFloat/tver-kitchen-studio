@@ -28,22 +28,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   const editorial = getBlogMetadata(post);
+  const title = formatTitleWithBrand(post.seoTitle);
 
   return {
-    title: formatTitleWithBrand(post.seoTitle),
+    title,
     description: post.seoDescription,
     alternates: {
       canonical: `${SITE_CONFIG.url}/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.seoTitle,
+      title,
       description: post.seoDescription,
       url: `${SITE_CONFIG.url}/blog/${post.slug}`,
+      siteName: SITE_CONFIG.name,
+      locale: SITE_CONFIG.locale,
       type: "article",
       publishedTime: post.date,
       modifiedTime: editorial.modifiedDate,
       images: [
-        { url: `${SITE_CONFIG.url}${post.image}`, width: 600, height: 375 },
+        { url: `${SITE_CONFIG.url}${post.image}`, alt: post.imageAlt },
       ],
     },
   };
@@ -73,7 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "Organization",
       "@id": `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.name,
-      logo: { "@type": "ImageObject", url: `${SITE_CONFIG.url}/favicon.svg` },
+      logo: { "@type": "ImageObject", url: `${SITE_CONFIG.url}/android-chrome-512x512.png` },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -115,10 +118,11 @@ export default async function BlogPostPage({ params }: Props) {
               <span>&middot;</span>
               <span>{post.readTime}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-6">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4">
               {post.title}
             </h1>
-            <p className="text-sm text-muted-foreground mb-6">
+            <p className="text-lg leading-relaxed mb-4">{post.excerpt}</p>
+            <p className="text-sm text-muted-foreground mb-3">
               Материал подготовлен редакцией{" "}
               <Link href="/about" className="text-primary hover:underline">{SITE_CONFIG.name}</Link>.
               {metadata.modifiedDate !== post.date && <> Обновлено:{" "}
@@ -126,43 +130,32 @@ export default async function BlogPostPage({ params }: Props) {
                   {new Date(`${metadata.modifiedDate}T12:00:00+03:00`).toLocaleDateString("ru-RU", {
                     day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow",
                   })}
-                </time>.
+                </time>
               </>}
-              {" "}Вопросы и уточнения — через <Link href="/contacts" className="text-primary hover:underline">контакты редакции</Link>.
             </p>
-            <div className="rounded-2xl overflow-hidden">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary mb-6">
+              <a data-blog-action="consultation" href="#consultation" className="underline underline-offset-4">{metadata.cta.buttonLabel}</a>
+              <Link data-blog-action="quiz" href="/#quiz" className="underline underline-offset-4">Расчёт по размерам</Link>
+            </div>
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden">
               <Image
                 src={post.image}
-                alt={post.title}
-                width={800}
-                height={500}
-                className="w-full object-cover"
-                priority
+                alt={post.imageAlt}
+                fill
+                sizes="(max-width: 800px) 100vw, 768px"
+                className="object-cover"
+                preload
               />
             </div>
           </header>
-
-          <BlogLeadForm slug={post.slug} title={post.title} placement="inline" cta={metadata.cta} />
 
           <ArticleContent content={post.content} />
 
           <BlogFaq items={metadata.faq} />
 
-          <div className="mt-12 p-8 bg-primary/5 rounded-2xl text-center">
-            <h2 className="text-xl font-bold mb-3">
-              Готовы заказать кухню мечты?
-            </h2>
-            <p className="text-muted-foreground mb-4">
-              Замер, расчёт стоимости кухни
-            </p>
-            <Link
-              href="/#quiz"
-              className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
-            >
-              Запросить индивидуальный расчёт
-            </Link>
+          <div id="consultation" className="scroll-mt-28">
+            <BlogLeadForm slug={post.slug} title={post.title} placement="bottom" cta={metadata.cta} />
           </div>
-          <BlogLeadForm slug={post.slug} title={post.title} placement="bottom" cta={metadata.cta} />
         </article>
 
         {otherPosts.length > 0 && (
@@ -174,16 +167,17 @@ export default async function BlogPostPage({ params }: Props) {
               {otherPosts.map((p) => (
                 <Link
                   key={p.slug}
+                  data-blog-action="related"
                   href={`/blog/${p.slug}`}
                   className="group premium-card overflow-hidden"
                 >
-                  <div className="aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={p.image}
-                      alt={p.title}
-                      width={400}
-                      height={250}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      alt={p.imageAlt}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 400px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
                       loading="lazy"
                     />
                   </div>

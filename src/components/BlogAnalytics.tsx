@@ -18,9 +18,21 @@ export default function BlogAnalytics({ slug, title }: { slug: string; title: st
         }
       });
     };
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const action = event.target.closest("a[data-blog-action]")?.getAttribute("data-blog-action");
+      if (action === "related") trackBlogEvent("blog_related_click", payload);
+      if (action === "consultation" || action === "quiz") {
+        trackBlogEvent("blog_cta_click", { ...payload, cta_context: action, cta_placement: "inline" });
+      }
+    };
+    document.addEventListener("click", onClick, true);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onClick, true);
+    };
   }, [slug, title]);
   return null;
 }

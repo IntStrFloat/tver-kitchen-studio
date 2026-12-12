@@ -6,21 +6,20 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_CONFIG, generateWebPageSchema } from "@/lib/seo";
 import { blogPosts } from "@/lib/data";
 
+const title = "Блог о кухнях на заказ в Твери | Kuhnitver";
+const description = "Как выбрать планировку, подготовиться к замеру и сравнить две сметы. Таблицы материалов, проверка чертежа кухни и график от заказа до монтажа.";
+
 export const metadata: Metadata = {
-  title: "Блог о кухнях — статьи, советы и руководства по выбору | Kuhnitver",
-  description:
-    "Экспертные статьи от производителя кухонь Kuhnitver. Как выбрать материал для фасадов: МДФ, массив или акрил? Какая планировка кухни лучше? Сколько стоит кухня на заказ? Состав сметы и этапы изготовления. Тренды дизайна кухонь 2025–2026. Читайте и делайте осознанный выбор.",
-  keywords:
-    "блог кухни, статьи о кухнях, как выбрать кухню, советы по кухне, кухня на заказ статьи, материалы для кухни, дизайн кухни тренды, планировка кухни",
+  title,
+  description,
   alternates: {
     canonical: `${SITE_CONFIG.url}/blog`,
   },
   openGraph: {
-    title: "Блог о кухнях — статьи, советы и руководства по выбору | Kuhnitver",
-    description:
-      "Экспертные статьи от производителя кухонь Kuhnitver. Как выбрать материал для фасадов? Какая планировка лучше? Сколько стоит кухня? Тренды дизайна 2025–2026. Читайте и делайте осознанный выбор.",
+    title,
+    description,
     url: `${SITE_CONFIG.url}/blog`,
-    siteName: "Kuhnitver",
+    siteName: SITE_CONFIG.name,
     locale: "ru_RU",
     type: "website",
     images: [
@@ -39,8 +38,8 @@ export default function BlogPage() {
     <div className="min-h-screen pt-24">
       <JsonLd
         data={generateWebPageSchema(
-          "Блог о кухнях — статьи и советы",
-          "Полезные статьи о выборе кухни на заказ в Твери",
+          title,
+          description,
           `${SITE_CONFIG.url}/blog`,
         )}
       />
@@ -56,7 +55,7 @@ export default function BlogPage() {
             Блог о кухнях
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Полезные статьи, советы и руководства по выбору кухни на заказ
+            {description}
           </p>
         </div>
 
@@ -67,13 +66,13 @@ export default function BlogPage() {
               href={`/blog/${post.slug}`}
               className="group premium-card overflow-hidden"
             >
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src={post.image}
-                  alt={post.title}
-                  width={600}
-                  height={375}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  alt={post.imageAlt}
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, (max-width: 1280px) 33vw, 400px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
                   loading="lazy"
                 />
               </div>
