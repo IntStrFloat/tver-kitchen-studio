@@ -1,0 +1,305 @@
+{
+  "published_at": "2026-12-12T10:30:09+03:00",
+  "release": "d4ad42a790cc20504701de051cd5fcf6efd1a6fb",
+  "first_release": "7653e70951d3109eab18a14a4958ef8ba2f4df65",
+  "previous": "c8961526148a41ca20050e10c9e21cfb30847e89",
+  "verification_time_utc": "2026-12-12T07:30:50.200755+00:00",
+  "cli": {
+    "sitemapUrls": 39,
+    "http200": 39,
+    "uniqueTitles": 39,
+    "uniqueDescriptions": 39,
+    "singleH1": 39,
+    "errors": 0,
+    "warnings": 0
+  },
+  "crawl": {
+    "start_url": "https://kuhnitver.ru/",
+    "canonical_host": "kuhnitver.ru",
+    "pages_crawled": 39,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 39,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "urls_checked": [
+    "/",
+    "/catalog",
+    "/price",
+    "/portfolio",
+    "/about",
+    "/contacts",
+    "/faq",
+    "/dostavka",
+    "/blog",
+    "/b2b",
+    "/privacy",
+    "/catalog/loft",
+    "/catalog/skandinavskiy",
+    "/catalog/minimalizm",
+    "/catalog/premium",
+    "/catalog/klassika",
+    "/catalog/belaya",
+    "/catalog/uglovye",
+    "/catalog/pryamye",
+    "/catalog/malenkie",
+    "/catalog/p-obraznye",
+    "/kuhni/tveri",
+    "/kuhni/torzhke",
+    "/kuhni/konakovo",
+    "/kuhni/kimrah",
+    "/kuhni/rzheve",
+    "/kuhni/vyshnem-volochke",
+    "/kuhni/bezhecke",
+    "/kuhni/nelidovo",
+    "/blog/kak-vybrat-kuhnyu-na-zakaz-v-tveri",
+    "/blog/materialy-dlya-kuhni-mdf-massiv-plastik",
+    "/blog/skolko-stoit-kuhnya-na-zakaz-2026",
+    "/blog/uglovaya-vs-pryamaya-kuhnya",
+    "/blog/top-10-oshibok-pri-zakaze-kuhni",
+    "/blog/zamer-kuhni-v-tveri-chto-podgotovit",
+    "/blog/kvarc-vs-mramor-stoleshnica-dlya-kuhni",
+    "/blog/dizayn-kuhni-2026-idei-planirovki-i-foto",
+    "/blog/chernaya-kuhnya-v-interere",
+    "/blog/sroki-izgotovleniya-kuhni-na-zakaz"
+  ],
+  "checks_passed_per_url": {
+    "original_url": 39,
+    "id_collision": 39,
+    "single_h1": 39,
+    "canonical": 39,
+    "one_title": 39,
+    "description": 39,
+    "social_title": 39,
+    "social_image": 39,
+    "social_url": 39,
+    "current_business": 39,
+    "alt": 39,
+    "robots": 39,
+    "verification": 39,
+    "headers": 39
+  },
+  "metadata_before": {
+    "titles_above_60": 22,
+    "descriptions_above_160": 14,
+    "h1_unique": 39,
+    "unique_titles": 39,
+    "unique_descriptions": 39
+  },
+  "metadata_after": {
+    "titles_above_60": 0,
+    "descriptions_above_160": 0,
+    "h1_unique": 39,
+    "unique_titles": 39,
+    "unique_descriptions": 39
+  },
+  "redirects": [
+    {
+      "url": "https://kuhnitver.ru/catalog/izumrud",
+      "status": 308,
+      "location": "/catalog/uglovye"
+    },
+    {
+      "url": "https://kuhnitver.ru/catalog/loft/",
+      "status": 308,
+      "location": "/catalog/loft"
+    },
+    {
+      "url": "http://kuhnitver.ru/",
+      "status": 301,
+      "location": "https://kuhnitver.ru/"
+    },
+    {
+      "url": "https://www.kuhnitver.ru/",
+      "status": 301,
+      "location": "https://kuhnitver.ru/"
+    }
+  ],
+  "image_urls": 12,
+  "image_http_200": 12,
+  "broken_internal_links": [],
+  "jsonld_top_level_items": 592,
+  "feed_items": {
+    "rss": 10,
+    "yml": 12
+  },
+  "mobile": {
+    "tested_widths": [
+      320,
+      375,
+      768,
+      1024
+    ],
+    "url_count": 39,
+    "errors": [],
+    "overflows": [],
+    "hero": {
+      "hero1366": {
+        "bottom": 695.25,
+        "bar": 768,
+        "overflow": 0,
+        "imgWidth": 1366
+      },
+      "hero1024": {
+        "bottom": 695.25,
+        "bar": 768,
+        "overflow": 0,
+        "imgWidth": 1024
+      },
+      "hero375": {
+        "bottom": 578.25,
+        "bar": 739,
+        "overflow": 0,
+        "imgWidth": 375
+      },
+      "hero360": {
+        "bottom": 573.328125,
+        "bar": 727,
+        "overflow": 0,
+        "imgWidth": 360
+      },
+      "hero390": {
+        "bottom": 583.171875,
+        "bar": 771,
+        "overflow": 0,
+        "imgWidth": 390
+      },
+      "hero320": {
+        "bottom": 584.0625,
+        "bar": 607,
+        "overflow": 0,
+        "imgWidth": 320
+      },
+      "hero768": {
+        "bottom": 630.5,
+        "bar": 951,
+        "overflow": 0,
+        "imgWidth": 768
+      }
+    }
+  },
+  "tests": {
+    "unit": 40,
+    "cli_self_checks": 3,
+    "lint": "pass",
+    "typecheck": "pass",
+    "production_build_windows": "pass",
+    "production_build_ubuntu": "pass",
+    "mocked_submissions": 1,
+    "real_submissions": 0,
+    "js_errors": [],
+    "calculator_linear": "pass",
+    "calculator_ushape": "pass"
+  },
+  "lab": {
+    "before": {
+      "375": {
+        "runs": 3,
+        "median_lcp_ms": 1292,
+        "median_ttfb_ms": 394,
+        "load_ms": [
+          1303,
+          1278,
+          7164
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 331436
+      },
+      "768": {
+        "runs": 1,
+        "median_lcp_ms": 1164,
+        "median_ttfb_ms": 399,
+        "load_ms": [
+          1955
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 331436
+      },
+      "1366": {
+        "runs": 1,
+        "median_lcp_ms": 544,
+        "median_ttfb_ms": 186,
+        "load_ms": [
+          1102
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 340189
+      },
+      "1920": {
+        "runs": 3,
+        "median_lcp_ms": 636,
+        "median_ttfb_ms": 182,
+        "load_ms": [
+          1035,
+          6972,
+          744
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 341841
+      }
+    },
+    "after": {
+      "375": {
+        "runs": 3,
+        "median_lcp_ms": 324,
+        "median_ttfb_ms": 125,
+        "load_ms": [
+          1622,
+          2323,
+          3306
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 342351
+      },
+      "768": {
+        "runs": 1,
+        "median_lcp_ms": 1732,
+        "median_ttfb_ms": 115,
+        "load_ms": [
+          2346
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 350028
+      },
+      "1366": {
+        "runs": 1,
+        "median_lcp_ms": 1316,
+        "median_ttfb_ms": 1119,
+        "load_ms": [
+          1376
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 352756
+      },
+      "1920": {
+        "runs": 3,
+        "median_lcp_ms": 320,
+        "median_ttfb_ms": 119,
+        "load_ms": [
+          341,
+          364,
+          602
+        ],
+        "max_cls": 0,
+        "median_js_bytes": 352756
+      }
+    },
+    "method": "Guarded Chromium lab. No throttling. Fresh context, homepage only. Not field data.",
+    "field_inp": null
+  },
+  "indexnow": {
+    "batch_urls": 39,
+    "result": "received",
+    "status": 200,
+    "time": "2026-12-12T07:13:34.156Z",
+    "batches": 1
+  }
+}
