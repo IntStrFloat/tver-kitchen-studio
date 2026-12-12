@@ -218,6 +218,8 @@ export default async function StylePage({ params }: Props) {
             <figcaption className="text-sm text-muted-foreground px-4 py-3 bg-secondary/30">
               {style.imageSource ? (
                 <>Фото кухонной мебели из опубликованного источника — <a href={style.imageSource.url} className="text-primary underline underline-offset-4">{style.imageSource.name}</a>. Компоновку и материалы подбирают для конкретного помещения.</>
+              ) : style.slug === "uglovye" ? (
+                "Вариант «Изумруд» с островом. Чтобы понять, поместится ли остров, отметьте на плане проходы и место для открытых дверец."
               ) : (
                 "Дизайн-референс для выбора оформления. Компоновку и материалы подбирают для конкретного помещения."
               )}

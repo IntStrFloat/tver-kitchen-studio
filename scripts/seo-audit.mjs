@@ -437,6 +437,7 @@ export async function audit({ baseUrl, canonicalOrigin = "https://kuhnitver.ru" 
     if (response.status !== 200) issue("page_status", url, response.status ?? response.error);
     if (parsed.title.length !== 1 || !parsed.title[0]) issue("page_title", url, parsed.title);
     if (parsed.h1.length !== 1 || !parsed.h1[0]) issue("page_h1", url, parsed.h1);
+    if (parsed.descriptions.length !== 1 || !parsed.descriptions[0]?.trim()) issue("page_description", url, parsed.descriptions);
     let canonicalMatches = false;
     try { canonicalMatches = parsed.canonical.length === 1 && normalizedUrl(parsed.canonical[0], canonical) === expectedCanonical; } catch { /* invalid canonical is reported below */ }
     if (!canonicalMatches) issue("page_canonical", url, parsed.canonical);
@@ -452,15 +453,21 @@ export async function audit({ baseUrl, canonicalOrigin = "https://kuhnitver.ru" 
     let localBusiness = null;
     walkJson(parsed.schema, (node) => {
       const nodeTypes = Array.isArray(node["@type"]) ? node["@type"] : [node["@type"]];
-      if (nodeTypes.includes("LocalBusiness")) localBusiness = { name: node.name, phone: node.telephone, address: node.address?.streetAddress && node.address?.addressLocality ? `${node.address.addressLocality}, ${node.address.streetAddress}` : undefined };
+      if (nodeTypes.includes("LocalBusiness") && node.address) localBusiness = { name: node.name, phone: node.telephone, address: node.address?.streetAddress && node.address?.addressLocality ? `${node.address.addressLocality}, ${node.address.streetAddress}` : undefined };
     });
     return { url, canonicalUrl: expectedCanonical, finalUrl: response.finalUrl, status: response.status, durationMs: response.durationMs, title: parsed.title, h1: parsed.h1, canonical: parsed.canonical, descriptions: parsed.descriptions, robots: parsed.robots, xRobotsTag: response.headers["x-robots-tag"] ?? null, htmlBytes: Buffer.byteLength(response.body), htmlSha256: createHash("sha256").update(response.body).digest("hex"), textCharacters: parsed.text.length, schemaTypes: claims.types, offers: claims.offers, localBusiness, renderedFacts: rendered.details, links: parsed.links, jsonldErrors: parsed.jsonldErrors };
   });
   const seenTitles = new Map();
+  const seenDescriptions = new Map();
   const inbound = new Map(paths.map((pathname) => [normalizedUrl(`${canonical}${pathname}`), 0]));
   for (const page of pages) {
     if (seenTitles.has(page.title[0])) issue("duplicate_title", page.url, seenTitles.get(page.title[0]));
     seenTitles.set(page.title[0], page.url);
+    const description = page.descriptions[0]?.trim();
+    if (description) {
+      if (seenDescriptions.has(description)) issue("duplicate_description", page.url, seenDescriptions.get(description));
+      seenDescriptions.set(description, page.url);
+    }
     for (const href of page.links) {
       try {
         const target = new URL(href, page.url);
@@ -527,6 +534,13 @@ export async function audit({ baseUrl, canonicalOrigin = "https://kuhnitver.ru" 
   try { cleanUtmCanonical = utmCanonical.length === 1 && !new URL(utmCanonical[0], canonical).search && normalizedUrl(utmCanonical[0], canonical) === normalizedUrl(canonical); } catch { /* invalid canonical is reported below */ }
   if (!cleanUtmCanonical) issue("utm_canonical", `${base}/?utm_source=seo_audit`, utmCanonical);
   const redirects = [];
+  const previousUrl = `${base}/catalog/izumrud`;
+  const moved = await request(previousUrl, { redirect: "manual" });
+  redirects.push({ url: previousUrl, status: moved.status, location: moved.headers.location ?? null });
+  if (![301, 308].includes(moved.status) || !["/catalog/uglovye", `${base}/catalog/uglovye`, `${canonical}/catalog/uglovye`].includes(moved.headers.location)
+      || !inbound.has(normalizedUrl(`${canonical}/catalog/uglovye`))) {
+    issue("moved_emerald_kitchen", previousUrl, { status: moved.status, location: moved.headers.location });
+  }
   for (const url of [`${base}/catalog/loft/`, ...(base.startsWith("https:") && !/localhost|127\.0\.0\.1/.test(base) ? [`http://${new URL(base).host}/`, `https://www.${new URL(base).host}/`] : [])]) {
     const response = await request(url, { redirect: "manual" });
     redirects.push({ url, status: response.status, location: response.headers.location ?? null });
@@ -541,7 +555,7 @@ export async function audit({ baseUrl, canonicalOrigin = "https://kuhnitver.ru" 
     schemaVersion: 1, startedAt, finishedAt: new Date().toISOString(), timezone: "Europe/Moscow", baseUrl: base, canonicalOrigin: canonical,
     method: "Public read-only HTTP GET from auditor IP; no form submission and no browser execution.",
     limits: ["User-Agent probes do not establish access from genuine crawler networks.", "The bounded XML/parser and services_feed checks cover documented required fields and site invariants, not every provider ingestion rule or actual platform acceptance.", "HTTP timing is not Core Web Vitals.", "JSON-LD syntax/applicability checks do not substitute for supported provider validators.", "No authenticated search-console or AI-answer observations are implied."],
-    summary: { sitemapUrls: paths.length, http200: pages.filter((page) => page.status === 200).length, uniqueTitles: seenTitles.size, singleH1: pages.filter((page) => page.h1.length === 1).length, errors: findings.filter((finding) => finding.severity === "error").length, warnings: findings.filter((finding) => finding.severity === "warning").length },
+    summary: { sitemapUrls: paths.length, http200: pages.filter((page) => page.status === 200).length, uniqueTitles: seenTitles.size, uniqueDescriptions: seenDescriptions.size, singleH1: pages.filter((page) => page.h1.length === 1).length, errors: findings.filter((finding) => finding.severity === "error").length, warnings: findings.filter((finding) => finding.severity === "warning").length },
     findings, pages, robots: { status: robots.status, text: robots.body }, feeds, llms: { status: llms.status }, notFound: { status: notFound.status, robots: missingMeta.robots }, utmCanonical, redirects, bots,
   };
 }

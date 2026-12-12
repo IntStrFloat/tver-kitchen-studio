@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Layers, TreePine, Square, Wrench } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/seo";
@@ -29,7 +30,8 @@ const materials = [
   },
   {
     icon: Square,
-    title: "Столешницы: кварц, искусственный камень, мрамор",
+    title: "Столешницы из камня",
+    guide: "/blog/kvarc-vs-mramor-stoleshnica-dlya-kuhni",
     description:
       "Для столешницы выбираем материал с учётом ежедневной нагрузки, расположения мойки и техники, формы и бюджета. Кварцевый агломерат, акриловый камень, дерево и натуральный камень отличаются требованиями к уходу, обработке стыков и ремонту. Толщину, кромку, вырезы и примыкания включаем в спецификацию.",
     keyPoints: [
@@ -117,6 +119,11 @@ const Materials = () => {
                   </li>
                 ))}
               </ul>
+              {m.guide && (
+                <Link href={m.guide} className="mt-5 inline-block text-primary underline underline-offset-4">
+                  Кварц или мрамор — сравнить уход и расчёт столешницы
+                </Link>
+              )}
             </motion.article>
           ))}
         </div>

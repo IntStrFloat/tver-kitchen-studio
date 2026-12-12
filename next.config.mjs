@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // Прежняя страница «Изумруд» показывала ту же угловую кухню с островом.
+    return [{ source: "/catalog/izumrud", destination: "/catalog/uglovye", permanent: true }];
+  },
   async headers() {
     return [{
       source: "/:path*",

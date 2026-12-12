@@ -11,7 +11,7 @@ function Inline({ text }: { text: string }) {
 
 export default function ArticleContent({ content }: { content: string }) {
   return (
-    <div className="prose prose-lg max-w-none">
+    <div className="prose md:prose-lg max-w-none dark:prose-invert prose-headings:text-foreground prose-a:text-primary prose-a:underline-offset-4 prose-li:marker:text-primary">
       {parseArticleMarkdown(content).map((block, index) => {
         if (block.type === "heading") {
           const Heading = `h${block.level}` as "h2" | "h3" | "h4";
@@ -24,13 +24,13 @@ export default function ArticleContent({ content }: { content: string }) {
             : <ul key={index}>{items}</ul>;
         }
         if (block.type === "table") return (
-          <div key={index} className="overflow-x-auto my-8" tabIndex={0} role="region" aria-label={`Таблица: ${block.headers.join(", ")}`}>
-            <table>
-              <thead><tr>{block.headers.map((header, column) => <th scope="col" key={column}><Inline text={header} /></th>)}</tr></thead>
+          <div key={index} className="overflow-x-auto my-8 rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={`Таблица: ${block.headers.join(", ")}`}>
+            <table className={`!my-0 text-left ${block.headers.length > 2 ? "min-w-[32rem]" : ""}`}>
+              <thead className="bg-accent"><tr>{block.headers.map((header, column) => <th scope="col" key={column} className="!p-3 !align-top"><Inline text={header} /></th>)}</tr></thead>
               <tbody>{block.rows.map((row, rowIndex) => (
                 <tr key={rowIndex}>{row.map((cell, column) => column === 0
-                  ? <th scope="row" key={column}><Inline text={cell} /></th>
-                  : <td key={column}><Inline text={cell} /></td>)}</tr>
+                  ? <th scope="row" key={column} className="!p-3 align-top font-semibold"><Inline text={cell} /></th>
+                  : <td key={column} className="!p-3"><Inline text={cell} /></td>)}</tr>
               ))}</tbody>
             </table>
           </div>
